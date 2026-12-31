@@ -130,7 +130,9 @@ const seek = () => {
 song.addEventListener("loadedmetadata", seek);
 song.onended = () => { song.currentTime = from(); song.play(); };
 seek();
-
+fetch("Song.m4a.mp3").then(r => r.blob()).then(b => {
+  if(song.paused){ song.src = URL.createObjectURL(b); song.load(); }
+}).catch(() => {});
 let i = 0;
 function type(){
   if(i >= chars.length){ $("msg").classList.add("done"); return; }
