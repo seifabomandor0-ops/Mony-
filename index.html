@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لموني</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:24px 16px 100px;
+display:grid;place-items:center;overflow-x:hidden;
+background:linear-gradient(#fff0f6,#ffd6e5);
+font-family:Tahoma,Arial,sans-serif;color:#7a2e4d}
+.box{position:relative;z-index:1;width:100%;max-width:420px;
+padding:32px 22px;border-radius:28px;background:#fffafd;
+box-shadow:0 12px 40px #d4507a33}
+#start{text-align:center}
+h1{margin:0 0 20px;text-align:center;color:#d4507a}
+#msg{font-size:20px;line-height:2;white-space:pre-wrap}
+#msg::after{content:"|";color:#d4507a;animation:blink .8s infinite}
+#msg.done::after{content:""}
+@keyframes blink{50%{opacity:0}}
+button{border:0;border-radius:99px;padding:14px 28px;
+font-size:18px;background:#d4507a;color:#fff}
+#music{position:fixed;z-index:2;bottom:24px;left:20px}
+.heart{position:fixed;bottom:-50px;font-size:26px;
+pointer-events:none;animation:up 8s linear forwards}
+@keyframes up{to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="box" id="start">
+<h1>موني ❤️</h1>
+<p>عندي ليكي كلام كتير أوي</p>
+<button id="open">افتحي الرسالة 💌</button>
+</div>
+<div class="box" id="letter" hidden>
+<h1>مراتي وحبيبتي وعمري</h1>
+<div id="msg"></div>
+</div>
+<button id="music" hidden>⏸️</button>
+<audio id="song" src="song.mp3" loop preload="auto"></audio>
+<script>
+const message = `فاكرة أول وعد كان ما بينا؟
+
+السنة دي كان فيها الحلو والصعب، وحاجات عدّت ما بينا، ووجودك أو غيابك فرق معايا بجد يا حبيبتي.
+
+كانت سنة صعبة عليا والله، بس الحمد لله إنك معايا وإنك جنبي يا عنيا.
+
+بحبك أوي، وهفضل أحبك مهما حصل ما بينا.
+
+يا رب السنة دي تكون فتحة خير عليا أنا وإنتي، ونبقى مع بعض دايمًا ومنتفرقش تاني، ونتبسط سوا سوا.
+
+كل سنة وإنتي طيبة يا أعظم إنسانة في الدنيا، وأحلى واحدة في عنيا.
+
+بحبك ❤️❤️❤️`;
+const speed = 75;
+const $ = id => document.getElementById(id);
+const song = $("song"), chars = Array.from(message);
+let i = 0;
+function type(){
+  if(i >= chars.length){ $("msg").classList.add("done"); return; }
+  const c = chars[i++];
+  $("msg").textContent += c;
+  if($("msg").getBoundingClientRect().bottom > innerHeight - 110)
+    scrollTo(0, document.body.scrollHeight);
+  setTimeout(type, c === "\n" ? 450 : speed);
+}
+$("open").onclick = () => {
+  $("start").hidden = true;
+  $("letter").hidden = false;
+  song.play().then(() => $("music").hidden = false).catch(() => {});
+  setTimeout(type, 700);
+};
+$("music").onclick = () => {
+  if(song.paused){ song.play(); $("music").textContent = "⏸️"; }
+  else { song.pause(); $("music").textContent = "▶️"; }
+};
+setInterval(() => {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.textContent = ["💗","💖","💕","❤️"][Math.floor(Math.random()*4)];
+  h.style.left = Math.random()*92 + "vw";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 8000);
+}, 600);
+</script>
+</body>
+</html>
