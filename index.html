@@ -154,6 +154,15 @@ $("music").onclick = () => {
   else { song.pause(); $("music").textContent = "▶️"; }
 };
 tick();
+ const startAt = 187; // 3:07
+const from = () => song.duration > startAt ? startAt : 0;
+const seek = () => {
+  if(song.currentTime < from()) song.currentTime = from();
+};
+song.loop = false;
+song.addEventListener("loadedmetadata", seek);
+song.onended = () => { song.currentTime = from(); song.play(); };
+seek(); 
 </script>
 </body>
 </html>
