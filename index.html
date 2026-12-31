@@ -54,10 +54,7 @@ pointer-events:none;animation:up 8s linear forwards}
 <div id="msg"></div>
 </div>
 <button id="music" hidden>⏸️</button>
-<audio id="song" loop preload="auto">
-<source src="song.mp3" type="audio/mpeg">
-<source src="song.m4a" type="audio/mp4">
-</audio>
+<audio id="song" src="Song.m4a.mp3" preload="auto"></audio>
 <script>
 const message = `فاكرة أول وعد كان ما بينا؟
 
@@ -73,6 +70,7 @@ const message = `فاكرة أول وعد كان ما بينا؟
 
 بحبك ❤️❤️❤️`;
 const speed = 75;
+const startAt = 187; // 3:07
 const $ = id => document.getElementById(id);
 const test = location.search.includes("test");
 const target = test ? Date.now() + 6000
@@ -125,6 +123,14 @@ function draw(){
 }
 
 const song = $("song"), chars = Array.from(message);
+const from = () => song.duration > startAt ? startAt : 0;
+const seek = () => {
+  if(song.currentTime < from()) song.currentTime = from();
+};
+song.addEventListener("loadedmetadata", seek);
+song.onended = () => { song.currentTime = from(); song.play(); };
+seek();
+
 let i = 0;
 function type(){
   if(i >= chars.length){ $("msg").classList.add("done"); return; }
@@ -154,15 +160,6 @@ $("music").onclick = () => {
   else { song.pause(); $("music").textContent = "▶️"; }
 };
 tick();
- const startAt = 187; // 3:07
-const from = () => song.duration > startAt ? startAt : 0;
-const seek = () => {
-  if(song.currentTime < from()) song.currentTime = from();
-};
-song.loop = false;
-song.addEventListener("loadedmetadata", seek);
-song.onended = () => { song.currentTime = from(); song.play(); };
-seek(); 
 </script>
 </body>
 </html>
